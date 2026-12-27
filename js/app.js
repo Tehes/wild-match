@@ -12,11 +12,11 @@ const AUTO_RELOAD_ON_SW_UPDATE = true;
 
 const storagePrefix = "WildMatch_";
 const cardColors = ["Purple", "White", "Blue", "Yellow", "Green"];
-const tRexChance = 5 / 106;
+const lionChance = 5 / 106;
 const questionMarkChance = 0.2;
 const exclamationMarkChance = 0.15;
 const markCorners = ["top-left", "top-right", "bottom-left", "bottom-right"];
-const tRexDurationsMs = { 3: 1000, 6: 1500, 9: 2000 };
+const lionDurationsMs = { 3: 1000, 6: 1500, 9: 2000 };
 const timingWindowSize = 50;
 const timingHistory = { times: [], timeouts: [] };
 const gameTimes = [];
@@ -67,12 +67,12 @@ functions
 // Card draws and game rules
 
 function drawCard(animals, previousCard) {
-	// Roll once per replacement so duplicate redraws never increase the T-Rex odds.
-	if (previousCard && Math.random() < tRexChance) {
-		return { animal: "T-Rex", color: "Black", mark: null };
+	// Roll once per replacement so duplicate redraws never increase the lion odds.
+	if (previousCard && Math.random() < lionChance) {
+		return { animal: "Lion", color: "Black", mark: null };
 	}
 
-	// The last entry in the animal list is the T-Rex.
+	// The last entry in the animal list is the lion.
 	let animal;
 	let color;
 	do {
@@ -102,8 +102,8 @@ function getKeyword(cards) {
 	let umCount = 0;
 
 	for (const { animal, color, mark } of cards) {
-		if (animal === "T-Rex") {
-			return "T-Rex";
+		if (animal === "Lion") {
+			return "Lion";
 		}
 		if (mark === "?") {
 			umCount++;
@@ -154,7 +154,7 @@ function recommendedDuration() {
 
 function saveTimingHistory(reason) {
 	timingHistory.times = timingHistory.times.concat(gameTimes).slice(-timingWindowSize);
-	if (reason && keyword !== "T-Rex") {
+	if (reason && keyword !== "Lion") {
 		timingHistory.timeouts.push(reason === "Timeout" ? timerDuration : 0);
 		timingHistory.timeouts = timingHistory.timeouts.slice(-3);
 	}
@@ -167,7 +167,7 @@ function saveTimingHistory(reason) {
 
 function failedPattern() {
 	const word = keyword.split(" ").at(-1);
-	if (word === "T-Rex" || word === "Nada") {
+	if (word === "Lion" || word === "Nada") {
 		return word;
 	}
 	const animals = new Set(cards.map((card) => card.animal)).size;
@@ -250,7 +250,7 @@ function finishGame(reason) {
 	saveScore();
 	resultTitle.textContent = timedOut ? "Time’s up!" : "Not quite!";
 	given.textContent = input ? input.replaceAll(" ", " → ") : "–";
-	correct.textContent = keyword === "T-Rex" ? "Tap the T-Rex" : keyword.replaceAll(" ", " → ");
+	correct.textContent = keyword === "Lion" ? "Tap the lion" : keyword.replaceAll(" ", " → ");
 	saveTimingHistory(reason);
 	trackGame(reason);
 }
@@ -285,7 +285,7 @@ function dealCard(index, card = drawCard(animalList, cards[index])) {
 }
 
 function chooseSlot(card, firstSlot, available) {
-	if (card.animal === "T-Rex") {
+	if (card.animal === "Lion") {
 		return firstSlot;
 	}
 
@@ -348,16 +348,16 @@ function play() {
 	}
 
 	keyword = getKeyword(cards);
-	const isTRex = keyword === "T-Rex";
+	const isLion = keyword === "Lion";
 	for (const slot of slots) {
-		slot.disabled = !isTRex;
+		slot.disabled = !isLion;
 	}
 	input = "";
 	displayInput.textContent = "";
 
 	cancelAnimationFrame(timerFrame);
-	timerFill.classList.toggle("danger", isTRex);
-	turnDurationMs = isTRex ? tRexDurationsMs[timerDuration] : timerDuration * 1000;
+	timerFill.classList.toggle("danger", isLion);
+	turnDurationMs = isLion ? lionDurationsMs[timerDuration] : timerDuration * 1000;
 	deadline = performance.now() + turnDurationMs;
 	updateTimer();
 }
@@ -397,9 +397,9 @@ function showMenu() {
 	selectDuration();
 	body.dataset.state = "menu";
 	clearCards();
-	showCard(slots[0], "Penguin", "Yellow");
-	showCard(slots[1], "Sloth", "Purple");
-	showCard(slots[2], "Whale", "Green");
+	showCard(slots[0], "Giraffe", "Purple");
+	showCard(slots[1], "Flamingo", "Yellow");
+	showCard(slots[2], "Hippo", "Green");
 }
 
 function pauseGame() {
@@ -440,7 +440,7 @@ function answer(event) {
 	}
 
 	const value = button.dataset.animal || button.dataset.color || button.textContent;
-	if (value === "T-Rex") {
+	if (value === "Lion") {
 		clearCards();
 		play();
 		return;
@@ -449,7 +449,7 @@ function answer(event) {
 	const expectsUm = keyword.slice(input.length).trimStart().startsWith("Um ");
 	input = `${input} ${value}`.trim();
 	if (!keyword.startsWith(input)) {
-		if (keyword === "T-Rex") {
+		if (keyword === "Lion") {
 			finishGame("WrongAnswer");
 		} else if (expectsUm) {
 			finishGame("MissingUm");

@@ -8,7 +8,7 @@
 [Um for the question mark]: img/game.png
 [New high score]: img/result.png
 
-Two blue penguins and a yellow whale. Do you tap the penguin, the blue key, or **Tie**?
+Two blue zebras and a yellow elephant. Do you tap the zebra, the blue key, or **Tie**?
 
 Wild Match is a single-player reaction game. Compare the animals and colors on three piles of cards
 and pick the right answer before time runs out. Each correct answer earns you one point.
@@ -33,25 +33,25 @@ Compare how often the most common animal appears with how often the most common 
 | The most common animal and color both appear twice or both appear three times. | **Tie** |
 | No animal or color repeats. | **Nada** |
 
-For the two blue penguins and the yellow whale, tap **Tie**. Both penguin and blue appear twice.
-If you see a blue penguin, a yellow whale and a green turtle, tap **Nada**.
+For the two blue zebras and the yellow elephant, tap **Tie**. Both zebra and blue appear twice.
+If you see a blue zebra, a yellow elephant and a green hippo, tap **Nada**.
 
-### Question marks, exclamation marks and the T-Rex
+### Question marks, exclamation marks and the lion
 
 - **Question marks** – Before you answer, tap **Um** once for each **?**.
   Count all animals and colors as usual.
 - **Exclamation marks** – Each **!** cancels one **?**. If no question marks remain, skip **Um**.
   If all three cards are yellow and show **? ? !**, tap **Um → Yellow**. With **? ! !**, just tap **Yellow**.
-- **T-Rex** – Ignore all marks and tap the T-Rex card before the red bar runs out.
+- **Lion** – Ignore all marks and tap the lion card before the red bar runs out.
   You have **1 second** in 3-second mode, **1.5 seconds** in 6-second mode and **2 seconds** in 9-second mode.
-  You keep your score and get three new cards. A T-Rex can only appear when a single card changes.
+  You keep your score and get three new cards. A lion can only appear when a single card changes.
 
 ## High scores and offline play
 
 The menu remembers your choice until you have 50 correct answers across games.
 It then suggests a time limit based on your last 50 correct answers.
 The timer leaves a 10% margin for 90% of those answers when possible.
-Repeated timeouts can raise the suggested limit. Pauses and T-Rex turns do not count.
+Repeated timeouts can raise the suggested limit. Pauses and lion turns do not count.
 You can always choose a different limit. **Play again** keeps the same timer.
 
 Your browser saves a separate high score for each time limit.
@@ -65,7 +65,7 @@ browser can save the files it needs.
 ## Credits
 
 - Inspired by the card game Dodelido.
-- Animal illustrations by [catalyststuff](https://www.magnific.com/author/catalyststuff)
+- Original SVG animal illustrations created for Wild Match.
 - [Fredoka](https://fonts.google.com/specimen/Fredoka) by the Fredoka Project Authors ([SIL Open Font License](fonts/OFL.txt))
 
 ## License and usage

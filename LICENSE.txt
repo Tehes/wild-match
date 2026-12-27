@@ -54,7 +54,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 This license applies only to original contributions by Tino Sabetta to the
 Wild Match browser game (https://github.com/Tehes/wild-match).
 
-The illustrations by catalyststuff (https://www.magnific.com/author/catalyststuff)
-and other third-party materials are excluded from this license and remain
-subject to their respective terms. This license grants no rights to the
-underlying card game or to any third-party names or trademarks.
+Third-party materials are excluded from this license and remain subject to
+their respective terms. This license grants no rights to the underlying card
+game or to any third-party names or trademarks.
