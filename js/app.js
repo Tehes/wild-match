@@ -119,7 +119,7 @@ function getKeyword(cards) {
 	const colorCount = Math.max(...Object.values(colors));
 
 	if (animalCount === colorCount) {
-		return prefix + (animalCount > 1 ? "Tie" : "Nothing");
+		return prefix + (animalCount > 1 ? "Tie" : "Nada");
 	}
 
 	const counts = animalCount > colorCount ? animals : colors;
@@ -167,7 +167,7 @@ function saveTimingHistory(reason) {
 
 function failedPattern() {
 	const word = keyword.split(" ").at(-1);
-	if (word === "T-Rex" || word === "Nothing") {
+	if (word === "T-Rex" || word === "Nada") {
 		return word;
 	}
 	const animals = new Set(cards.map((card) => card.animal)).size;

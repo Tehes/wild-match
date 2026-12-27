@@ -31,10 +31,10 @@ Compare how often the most common animal appears with how often the most common 
 | One animal appears more often than any single color. | That animal |
 | One color appears more often than any single animal. | That color |
 | The most common animal and color both appear twice or both appear three times. | **Tie** |
-| No animal or color repeats. | **Nothing** |
+| No animal or color repeats. | **Nada** |
 
 For the two blue penguins and the yellow whale, tap **Tie**. Both penguin and blue appear twice.
-If you see a blue penguin, a yellow whale and a green turtle, tap **Nothing**.
+If you see a blue penguin, a yellow whale and a green turtle, tap **Nada**.
 
 ### Question marks, exclamation marks and the T-Rex
 
