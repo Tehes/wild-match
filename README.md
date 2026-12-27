@@ -38,8 +38,9 @@ If you see a blue penguin, a yellow whale and a green turtle, tap **Nothing**.
 
 ### Question marks, exclamation marks and the T-Rex
 
-- **Question marks and exclamation marks** – Each **!** cancels one **?**.
-  Tap **Um** once for each remaining **?** before giving your answer. Count all animals and colors as usual.
+- **Question marks** – Before you answer, tap **Um** once for each **?**.
+  Count all animals and colors as usual.
+- **Exclamation marks** – Each **!** cancels one **?**. If no question marks remain, skip **Um**.
   If all three cards are yellow and show **? ? !**, tap **Um → Yellow**. With **? ! !**, just tap **Yellow**.
 - **T-Rex** – Ignore all marks and tap the T-Rex card before the red bar runs out.
   You have **1 second** in 3-second mode, **1.5 seconds** in 6-second mode and **2 seconds** in 9-second mode.
