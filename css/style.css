@@ -676,7 +676,6 @@ START SCREEN
 }
 
 [data-state="menu"] #cards button:first-child {
-	padding-right: 12%;
 	transform: translate(6%, 3%) rotate(-12deg);
 }
 
@@ -686,7 +685,6 @@ START SCREEN
 }
 
 [data-state="menu"] #cards button:last-child {
-	padding-left: 12%;
 	transform: translate(-6%, 3%) rotate(12deg);
 }
 
