@@ -10,6 +10,7 @@ Variables
 const USE_SERVICE_WORKER = true; // enable or disable SW for this project
 const AUTO_RELOAD_ON_SW_UPDATE = true;
 
+const storagePrefix = "WildMatch_";
 const cardColors = ["Purple", "White", "Blue", "Yellow", "Green"];
 const tRexChance = 5 / 106;
 const questionMarkChance = 0.2;
@@ -118,7 +119,7 @@ function getKeyword(cards) {
 	const colorCount = Math.max(...Object.values(colors));
 
 	if (animalCount === colorCount) {
-		return prefix + (animalCount > 1 ? "Dodelido" : "Nothing");
+		return prefix + (animalCount > 1 ? "Tie" : "Nothing");
 	}
 
 	const counts = animalCount > colorCount ? animals : colors;
@@ -158,7 +159,7 @@ function saveTimingHistory(reason) {
 		timingHistory.timeouts = timingHistory.timeouts.slice(-3);
 	}
 	try {
-		localStorage.setItem("Dodelido_timingHistory", JSON.stringify(timingHistory));
+		localStorage.setItem(`${storagePrefix}timingHistory`, JSON.stringify(timingHistory));
 	} catch (error) {
 		console.warn("Could not save timing history:", error);
 	}
@@ -171,12 +172,12 @@ function failedPattern() {
 	}
 	const animals = new Set(cards.map((card) => card.animal)).size;
 	const colors = new Set(cards.map((card) => card.color)).size;
-	if (word === "Dodelido") {
+	if (word === "Tie") {
 		if (animals === 1) {
-			return "TripleDodelido";
+			return "TripleTie";
 		}
 		const pairs = new Set(cards.map((card) => `${card.animal}:${card.color}`));
-		return pairs.size === 2 ? "IdenticalPairDodelido" : "DistributedDodelido";
+		return pairs.size === 2 ? "IdenticalPairTie" : "DistributedTie";
 	}
 	const feature = animals < colors ? "Animal" : "Color";
 	if (Math.min(animals, colors) === 2) {
@@ -202,7 +203,7 @@ async function trackGame(reason) {
 		data.P90ResponseTime = percentile90(gameTimes) / 1000;
 	}
 	try {
-		await globalThis.umami?.track("Dodelido", data);
+		await globalThis.umami?.track("Wild Match", data);
 	} catch (error) {
 		console.warn("Could not track game:", error);
 	}
@@ -213,7 +214,7 @@ async function trackGame(reason) {
 function selectDuration() {
 	timerDuration = Number(durations.querySelector(":checked").value);
 	try {
-		highScore = Number(localStorage.getItem(`Dodelido_highscore_${timerDuration}`));
+		highScore = Number(localStorage.getItem(`${storagePrefix}highscore_${timerDuration}`));
 	} catch (error) {
 		console.warn("Could not read the high score:", error);
 		highScore = 0;
@@ -230,7 +231,7 @@ function saveScore() {
 	highScore = gameScore;
 	displayHighScore.textContent = highScore;
 	try {
-		localStorage.setItem(`Dodelido_highscore_${timerDuration}`, highScore);
+		localStorage.setItem(`${storagePrefix}highscore_${timerDuration}`, highScore);
 	} catch (error) {
 		console.warn("Could not save the high score:", error);
 	}
@@ -474,11 +475,11 @@ async function init() {
 
 	timerDuration = Number(durations.querySelector(":checked").value);
 	try {
-		const saved = Number(localStorage.getItem("Dodelido_timerDuration"));
+		const saved = Number(localStorage.getItem(`${storagePrefix}timerDuration`));
 		if ([3, 6, 9].includes(saved)) {
 			timerDuration = saved;
 		}
-		const history = JSON.parse(localStorage.getItem("Dodelido_timingHistory"));
+		const history = JSON.parse(localStorage.getItem(`${storagePrefix}timingHistory`));
 		if (Array.isArray(history?.times) && Array.isArray(history.timeouts)) {
 			timingHistory.times = history.times.filter((ms) => Number.isFinite(ms) && ms >= 0 && ms <= 9000)
 				.slice(-timingWindowSize);
@@ -492,7 +493,7 @@ async function init() {
 	durations.addEventListener("change", () => {
 		selectDuration();
 		try {
-			localStorage.setItem("Dodelido_timerDuration", timerDuration);
+			localStorage.setItem(`${storagePrefix}timerDuration`, timerDuration);
 		} catch (error) {
 			console.warn("Could not save the timer duration:", error);
 		}

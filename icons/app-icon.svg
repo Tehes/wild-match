@@ -20,7 +20,7 @@
 		<filter id="shadow" x="-35%" y="-30%" width="170%" height="170%">
 			<feDropShadow dx="0" dy="10" stdDeviation="7" flood-color="#201047" flood-opacity=".28"/>
 		</filter>
-		<path id="letter" d="M0 13Q0 0 14 0H35C108 0 108 104 33 104H14Q0 104 0 91Z"/>
+		<path id="letter" d="M0 19C-2 -1 28 -7 33 12L40 53 48 27C53 11 72 11 77 27L85 53 92 12C96 -7 126 -2 124 19 121 51 115 79 105 96 98 110 79 112 72 97L62 73 52 97C46 112 28 111 20 97 10 79 3 49 0 19Z"/>
 	</defs>
 	<rect width="512" height="512" fill="#fff9ef"/>
 	<g stroke-width="12" filter="url(#shadow)">
@@ -33,13 +33,10 @@
 			<rect x="152" y="120" width="208" height="254" rx="30" fill="url(#purple)" stroke="#fff"/>
 		</g>
 	</g>
-	<g transform="translate(261 239) rotate(-9) scale(1.55) translate(-44 -52)">
-		<g fill="#100c4c" stroke="#100c4c" stroke-width="13" stroke-linejoin="round">
-			<use href="#letter" y="6"/>
-			<use href="#letter"/>
-		</g>
+	<g transform="translate(262.75 243.25) rotate(-9) scale(1.27) translate(-62 -54)">
+		<path fill="#100c4c" d="M1 56C6 89 12 124 37 124Q55 124 62 100 69 124 87 124C112 124 118 89 123 56Z"/>
+		<use href="#letter" stroke="#100c4c" stroke-width="14" stroke-linejoin="round"/>
 		<use href="#letter" fill="url(#yellow)"/>
-		<path fill="#100c4c" d="M31 28V76C62 76 63 28 31 28Z"/>
-		<path d="M10 12Q10 9 15 9H31" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".48"/>
+		<path d="M10 20Q10 10 18 10M104 17Q107 8 114 10" fill="none" stroke="#fff" stroke-width="5.5" stroke-linecap="round" opacity=".66"/>
 	</g>
 </svg>

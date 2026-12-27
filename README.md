@@ -1,4 +1,4 @@
-# Dodelido
+# Wild Match
 
 | Home                   | Mid-game                    | Game over         |
 | :--------------------: | :-------------------------: | :---------------: |
@@ -8,13 +8,13 @@
 [Um for the question mark]: img/game.png
 [New high score]: img/result.png
 
-Two blue penguins and a yellow whale. Do you tap the penguin, the blue key, or **Dodelido**?
+Two blue penguins and a yellow whale. Do you tap the penguin, the blue key, or **Tie**?
 
-Dodelido is a single-player reaction game. Compare the animals and colors on three piles of cards
+Wild Match is a single-player reaction game. Compare the animals and colors on three piles of cards
 and pick the right answer before time runs out. Each correct answer earns you one point.
 The game ends when you tap the wrong answer or run out of time.
 
-**[Play Dodelido in your browser](https://tehes.github.io/dodelido/)**
+**[Play Wild Match in your browser](https://tehes.github.io/wild-match/)**
 
 ## How to play
 
@@ -30,10 +30,10 @@ Compare how often the most common animal appears with how often the most common 
 | --- | --- |
 | One animal appears more often than any single color. | That animal |
 | One color appears more often than any single animal. | That color |
-| The most common animal and color both appear twice or both appear three times. | **Dodelido** |
+| The most common animal and color both appear twice or both appear three times. | **Tie** |
 | No animal or color repeats. | **Nothing** |
 
-For the two blue penguins and the yellow whale, tap **Dodelido**. Both penguin and blue appear twice.
+For the two blue penguins and the yellow whale, tap **Tie**. Both penguin and blue appear twice.
 If you see a blue penguin, a yellow whale and a green turtle, tap **Nothing**.
 
 ### Question marks, exclamation marks and the T-Rex
@@ -57,7 +57,7 @@ Your browser saves a separate high score for each time limit.
 **Best** shows your high score for the selected time limit. When the game ends, the last cards
 stay visible so you can compare your answer with the correct one.
 
-You can add Dodelido to your home screen. Before playing offline for the first time, open the game
+You can add Wild Match to your home screen. Before playing offline for the first time, open the game
 while connected to the internet. Wait for the page to load fully, then reload it once so your
 browser can save the files it needs.
 

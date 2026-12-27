@@ -52,7 +52,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 9. Third-party materials
 This license applies only to original contributions by Tino Sabetta to the
-Dodelido browser game (https://github.com/Tehes/dodelido).
+Wild Match browser game (https://github.com/Tehes/wild-match).
 
 The illustrations by catalyststuff (https://www.magnific.com/author/catalyststuff)
 and other third-party materials are excluded from this license and remain
