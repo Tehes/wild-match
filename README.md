@@ -65,7 +65,6 @@ browser can save the files it needs.
 ## Credits
 
 - Inspired by the card game Dodelido.
-- Original SVG animal illustrations created for Wild Match.
 - [Fredoka](https://fonts.google.com/specimen/Fredoka) by the Fredoka Project Authors ([SIL Open Font License](fonts/OFL.txt))
 
 ## License and usage
